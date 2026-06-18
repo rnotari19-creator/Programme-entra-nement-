@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, user-scalable=no" />
+<title>Transformation</title>
+
+<!-- PWA iOS -->
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Transfo" />
+<meta name="theme-color" content="#0E1410" />
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAGgElEQVR4nO3dTWwcZx3H8edldsfrTdbrNLZr4fKSWxHUaqUqSsoVKMoNqUKCIriXljYqh57gQDlUwIH2BKgN0IIq4AAHkODEASFOwImXS1qkJmkVr9W1vS8zs/PnsOlix/5VQjiZ8er7kS+2V9rnWX/nmRnveOw7Z7sOOEqoegCoL+KARByQiAMScUAiDkjEAYk4IBEHJOKARByQiAMScUAiDkjEAYk4IBEHJOKARByQiAMScUAiDkjEAYk4IBEHJOKARByQiAMScUAiDkjEAYk4IBEHJOKARByQiAMScUAiDkjEAYk4IBEHJOKARByQiAMScUAiDkjEAYk4IBEHJOKARByQiAMScUAiDkjEAYk4IBEHJOKARByQiAMScUAiDkjEAYk4ICVVD+AWMzvy6977uzySu8nMOXfExGsy6+rjKMsyz/NWq+W921+I9z7P8yzL0jStbnR3UJblIfg0TfdvGNMohqNRCCFJKv7pVPz0RVEsLS099+zli+fPO+ds32YUQuj3+99/+covf/XrhbnrYzQafeLihctPPbl+71pZlvu+40Pwf//HP59/4dtX33ij2WxWNsRq4yhLay8u/uCl71269Jl8PD68Y4kxnn/44TRNf/bzX6SVvkzHK8vzRy5e+OmVl1dXVvI8P/yAhx588GMfvf+xx7/01vXrSYx3f4RTVR6QjrPxo5/65KVHP723s5tl+WGj0ShJkmeffmqp0zm4eZ1s3vvLT35ldWVlMBgcMe0839vd3dzc/PLjX8izrMJxVrlymNl9Gx+Y7XHDwaMwc87MJpPJmeXlzunTe3t7VYzx+JlZ2myur61N1wx/6ODTzJmzsiju29io9si04mOO6XrgnZtY+c5uf1zk3jlzzju31DrVWVicPkady5xctybu/SAb9QY7pdl04kmIZ9udZkxmj6lQ9WcrU2+9u7W119+/oWwPdz9yZr272K5wVHeU935c5Fd7N/JJ8d5pijOzvWx07p51V4OT2Rr8Esz7vJzsjochhOD97KM02xkPanLGfyd45/bGw3wyCf6/E48hDPPxuMh8DeqoQRyoK+KARByQiAMScUAiDkjEAYk4IBEHJOKARByQiANSXd6VfR/m3Kgoh0WZWPXvRf3/SrPEfHkSrkGoexxmLo3hi5v39ntJCPOwzplZiPGexUb9+6h7HKVZKwlPnN+wnbabizicmYXQbTcmtb+Cqe5xuPd2K2VRzskBkpkLrv7LhuOAFO/jBKwc3rk0CZaEudmtuBBOxAVudY/De5dN7Df/2hps3/Shsr/gOE5mPobPjorV2vdR9ziC94Ni8s0/XL1+4+0K/7znGJVmSYwXns7Wa7961D0ON92txLCQhBjnYbdiZjGejN3KPLzcuEOIAxJxQCIOSMQBiTggEQck4oBEHJCIAxJxQKpLHEde+3ISLoiZZzWIwywJcSFpTu/9NeOcazfS+e5joZFO72E0U1rZiEkzJnWYeC3elfXeb3TP3tgJWVHMvthtnVpqtefvVnEzpdliM/1gd/XmoD+bZgxh7fRyEhNXg4lXHMf0gnIzS2PjQ8trB2707P30U+8P347xxJtNvLt4qttqz6btnXf+1p3gK7/avsqn9973ett++jI5u22RmL1Aw+FwMBzOUx95Ubzb78cYnbt92rPXIcTY296uduGsMo5mo/nb3/3+L3/9W7u9GGOMIez/CCE0kiRJkld+8tpWr1f5ZnRcvPdFnv/wyo+yLGs2m+HgrKcTb7UWrl279trrrydJo8qhds52K3z6LMvPnfvwd771/OYDH7/t32oE7wfD4Ss/fvW7L74UY5ynlcM5NxqNP/+5x772zFfPdJdLO3Az2hDCm2/++7mvf+OPf/rzwkKV/xGg4jicc0VRxBhXV1Zu+/F77weDwc1er9lozFkZU+MsW+p0ljqdw/uOrV5vOBo1G1UuG64OcTjnzOzIWzl77+dmb3IkdefuEEIdtoe6nMrGubiy/H9V8/RrPThUizggEQck4oBEHJCIAxJxQCIOSMQBiTggEQck4oBEHJCIAxJxQCIOSMQBiTggEQck4oBEHJCIAxJxQCIOSMQBiTggEQck4oBEHJCIAxJxQCIOSMQBiTggEQck4oBEHJCIAxJxQCIOSMQBiTggEQck4oBEHJCIAxJxQCIOSMQBiTggEQck4oBEHJCIAxJxQCIOSMQBiTggEQck4oBEHJCIAxJxQCIOSP8BTVEdQdPKL2MAAAAASUVORK5CYII=" />
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAGgElEQVR4nO3dTWwcZx3H8edldsfrTdbrNLZr4fKSWxHUaqUqSsoVKMoNqUKCIriXljYqh57gQDlUwIH2BKgN0IIq4AAHkODEASFOwImXS1qkJmkVr9W1vS8zs/PnsOlix/5VQjiZ8er7kS+2V9rnWX/nmRnveOw7Z7sOOEqoegCoL+KARByQiAMScUAiDkjEAYk4IBEHJOKARByQiAMScUAiDkjEAYk4IBEHJOKARByQiAMScUAiDkjEAYk4IBEHJOKARByQiAMScUAiDkjEAYk4IBEHJOKARByQiAMScUAiDkjEAYk4IBEHJOKARByQiAMScUAiDkjEAYk4IBEHJOKARByQiAMScUAiDkjEAYk4IBEHJOKARByQiAMScUAiDkjEAYk4ICVVD+AWMzvy6977uzySu8nMOXfExGsy6+rjKMsyz/NWq+W921+I9z7P8yzL0jStbnR3UJblIfg0TfdvGNMohqNRCCFJKv7pVPz0RVEsLS099+zli+fPO+ds32YUQuj3+99/+covf/XrhbnrYzQafeLihctPPbl+71pZlvu+40Pwf//HP59/4dtX33ij2WxWNsRq4yhLay8u/uCl71269Jl8PD68Y4kxnn/44TRNf/bzX6SVvkzHK8vzRy5e+OmVl1dXVvI8P/yAhx588GMfvf+xx7/01vXrSYx3f4RTVR6QjrPxo5/65KVHP723s5tl+WGj0ShJkmeffmqp0zm4eZ1s3vvLT35ldWVlMBgcMe0839vd3dzc/PLjX8izrMJxVrlymNl9Gx+Y7XHDwaMwc87MJpPJmeXlzunTe3t7VYzx+JlZ2myur61N1wx/6ODTzJmzsiju29io9si04mOO6XrgnZtY+c5uf1zk3jlzzju31DrVWVicPkady5xctybu/SAb9QY7pdl04kmIZ9udZkxmj6lQ9WcrU2+9u7W119+/oWwPdz9yZr272K5wVHeU935c5Fd7N/JJ8d5pijOzvWx07p51V4OT2Rr8Esz7vJzsjochhOD97KM02xkPanLGfyd45/bGw3wyCf6/E48hDPPxuMh8DeqoQRyoK+KARByQiAMScUAiDkjEAYk4IBEHJOKARByQiANSXd6VfR/m3Kgoh0WZWPXvRf3/SrPEfHkSrkGoexxmLo3hi5v39ntJCPOwzplZiPGexUb9+6h7HKVZKwlPnN+wnbabizicmYXQbTcmtb+Cqe5xuPd2K2VRzskBkpkLrv7LhuOAFO/jBKwc3rk0CZaEudmtuBBOxAVudY/De5dN7Df/2hps3/Shsr/gOE5mPobPjorV2vdR9ziC94Ni8s0/XL1+4+0K/7znGJVmSYwXns7Wa7961D0ON92txLCQhBjnYbdiZjGejN3KPLzcuEOIAxJxQCIOSMQBiTggEQck4oBEHJCIAxJxQKpLHEde+3ISLoiZZzWIwywJcSFpTu/9NeOcazfS+e5joZFO72E0U1rZiEkzJnWYeC3elfXeb3TP3tgJWVHMvthtnVpqtefvVnEzpdliM/1gd/XmoD+bZgxh7fRyEhNXg4lXHMf0gnIzS2PjQ8trB2707P30U+8P347xxJtNvLt4qttqz6btnXf+1p3gK7/avsqn9973ett++jI5u22RmL1Aw+FwMBzOUx95Ubzb78cYnbt92rPXIcTY296uduGsMo5mo/nb3/3+L3/9W7u9GGOMIez/CCE0kiRJkld+8tpWr1f5ZnRcvPdFnv/wyo+yLGs2m+HgrKcTb7UWrl279trrrydJo8qhds52K3z6LMvPnfvwd771/OYDH7/t32oE7wfD4Ss/fvW7L74UY5ynlcM5NxqNP/+5x772zFfPdJdLO3Az2hDCm2/++7mvf+OPf/rzwkKV/xGg4jicc0VRxBhXV1Zu+/F77weDwc1er9lozFkZU+MsW+p0ljqdw/uOrV5vOBo1G1UuG64OcTjnzOzIWzl77+dmb3IkdefuEEIdtoe6nMrGubiy/H9V8/RrPThUizggEQck4oBEHJCIAxJxQCIOSMQBiTggEQck4oBEHJCIAxJxQCIOSMQBiTggEQck4oBEHJCIAxJxQCIOSMQBiTggEQck4oBEHJCIAxJxQCIOSMQBiTggEQck4oBEHJCIAxJxQCIOSMQBiTggEQck4oBEHJCIAxJxQCIOSMQBiTggEQck4oBEHJCIAxJxQCIOSMQBiTggEQck4oBEHJCIAxJxQCIOSP8BTVEdQdPKL2MAAAAASUVORK5CYII=" />
+
+<style>
+  :root {
+    --bg: #0E1410;
+    --panel: #141C16;
+    --panel-border: #212E23;
+    --panel-active: #1A2A1D;
+    --panel-active-border: #3A5A40;
+    --text: #F4F1EA;
+    --text-dim: #A8B8AA;
+    --text-faint: #7A8C7C;
+    --text-ghost: #5E7060;
+    --accent: #D97B45;
+    --accent-dim: #9BB89D;
+    --green-check: #7FB077;
+    --blue: #6B9BC7;
+    --circle-off: #3A4A3D;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, "Inter", system-ui, sans-serif;
+    overscroll-behavior-y: none;
+    height: 100%;
+  }
+  body { padding-bottom: env(safe-area-inset-bottom); }
+  button { font-family: inherit; }
+  input, textarea { font-family: inherit; }
+
+  .header {
+    padding: calc(env(safe-area-inset-top) + 18px) 20px 16px;
+    border-bottom: 1px solid var(--panel-border);
+  }
+  .header-eyebrow {
+    font-size: 11px; letter-spacing: 0.18em; color: var(--text-faint);
+    font-weight: 600; text-transform: uppercase; margin-bottom: 6px;
+  }
+  .header-title {
+    font-size: 26px; font-weight: 800; color: var(--text);
+    letter-spacing: -0.02em;
+  }
+  .header-date {
+    font-size: 13px; color: var(--accent-dim); margin-top: 4px;
+  }
+
+  .day-nav {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 12px; background: var(--panel);
+  }
+  .nav-btn {
+    background: #1C2620; border: none; border-radius: 50%;
+    width: 40px; height: 40px; display: flex; align-items: center;
+    justify-content: center; cursor: pointer; flex-shrink: 0;
+  }
+  .nav-btn svg { width: 22px; height: 22px; stroke: #C7D8C9; }
+  .day-center { text-align: center; flex: 1; }
+  .day-label { font-size: 22px; font-weight: 800; letter-spacing: -0.01em; }
+  .day-focus { font-size: 13px; color: var(--accent-dim); margin-top: 2px; }
+  .today-pill {
+    display: inline-block; font-size: 10.5px; font-weight: 700;
+    color: var(--bg); background: var(--accent); border-radius: 20px;
+    padding: 2px 9px; margin-top: 6px; letter-spacing: 0.03em;
+  }
+
+  .dots { display: flex; justify-content: center; gap: 6px; padding: 10px 0 16px; }
+  .dot {
+    height: 7px; border-radius: 4px; background: #2A372C;
+    transition: all 0.25s ease; cursor: pointer;
+  }
+  .dot.active { width: 22px; background: var(--accent); }
+  .dot:not(.active) { width: 7px; }
+
+  .tabs {
+    display: flex; margin: 0 16px 16px; background: var(--panel);
+    border-radius: 12px; padding: 4px; gap: 2px;
+  }
+  .tab {
+    flex: 1; padding: 10px 0; border-radius: 9px; border: none;
+    background: transparent; color: var(--text-faint); font-size: 13px;
+    font-weight: 700; display: flex; align-items: center; justify-content: center;
+    cursor: pointer; gap: 6px; transition: all 0.2s ease;
+  }
+  .tab.active { background: #2E4A33; color: var(--text); }
+  .tab svg { width: 15px; height: 15px; }
+
+  .content { padding: 0 16px 30px; }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  .chip-row { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+  .chip {
+    background: var(--panel); border: 1px solid var(--panel-border); border-radius: 10px;
+    padding: 8px 14px; font-size: 13px; color: var(--text-dim);
+    display: flex; gap: 6px; align-items: center;
+  }
+  .chip b { font-weight: 800; color: var(--text); }
+  .chip b.accent { color: var(--accent); }
+  .chip svg { width: 13px; height: 13px; }
+
+  .macro-row { display: flex; gap: 8px; margin-bottom: 18px; }
+  .macro-pill {
+    flex: 1; background: var(--panel); border: 1px solid var(--panel-border);
+    border-radius: 12px; padding: 10px 0; text-align: center;
+  }
+  .macro-label { font-size: 11px; color: var(--text-faint); margin-bottom: 3px; text-transform: uppercase; letter-spacing: 0.05em; }
+  .macro-value { font-size: 16px; font-weight: 800; }
+
+  .info-box {
+    background: var(--panel-active); border: 1px solid var(--panel-active-border);
+    border-radius: 14px; padding: 16px; margin-bottom: 16px;
+    display: flex; gap: 12px; align-items: flex-start;
+  }
+  .info-box.blue { background: var(--panel); border-color: var(--panel-border); }
+  .info-box svg { width: 20px; height: 20px; flex-shrink: 0; margin-top: 1px; }
+  .info-box p { font-size: 14px; color: #C7D8C9; line-height: 1.5; margin: 0; }
+
+  .ex-card {
+    background: var(--panel); border: 1px solid var(--panel-border); border-radius: 14px;
+    padding: 14px 16px; margin-bottom: 10px; display: flex; gap: 12px;
+    align-items: flex-start; cursor: pointer; transition: all 0.2s ease;
+  }
+  .ex-card.checked { background: var(--panel-active); border-color: var(--panel-active-border); }
+  .ex-check { width: 22px; height: 22px; flex-shrink: 0; margin-top: 1px; }
+  .ex-check svg { width: 22px; height: 22px; }
+  .ex-check.off svg { stroke: var(--circle-off); }
+  .ex-check.on svg { stroke: var(--green-check); fill: none; }
+  .ex-body { flex: 1; }
+  .ex-name { font-size: 15.5px; font-weight: 700; margin-bottom: 4px; }
+  .ex-name.done { color: var(--accent-dim); text-decoration: line-through; }
+  .ex-meta { display: flex; gap: 14px; font-size: 13px; color: var(--text-faint); margin-bottom: 6px; flex-wrap: wrap; }
+  .ex-meta b { color: #C7D8C9; }
+  .ex-meta .rest { display: flex; align-items: center; gap: 3px; }
+  .ex-meta svg { width: 12px; height: 12px; }
+  .ex-note { font-size: 12.5px; color: var(--text-ghost); font-style: italic; }
+
+  .meal-card {
+    background: var(--panel); border: 1px solid var(--panel-border); border-radius: 14px;
+    padding: 14px 16px; margin-bottom: 10px;
+  }
+  .meal-card.checked { background: var(--panel-active); border-color: var(--panel-active-border); }
+  .meal-head { display: flex; justify-content: space-between; align-items: center; cursor: pointer; margin-bottom: 10px; }
+  .meal-head-left { display: flex; gap: 10px; align-items: center; }
+  .meal-check svg { width: 20px; height: 20px; }
+  .meal-check.off svg { stroke: var(--circle-off); }
+  .meal-check.on svg { stroke: var(--green-check); }
+  .meal-type { font-size: 15px; font-weight: 700; }
+  .meal-type.done { color: var(--accent-dim); text-decoration: line-through; }
+  .meal-kcal { font-size: 12.5px; color: var(--accent); font-weight: 700; display: flex; align-items: center; gap: 3px; }
+  .meal-kcal svg { width: 12px; height: 12px; }
+  .meal-items { padding-left: 30px; }
+  .meal-item { font-size: 13.5px; color: var(--text-dim); margin-bottom: 4px; display: flex; gap: 6px; }
+  .meal-item .bullet { color: #4A5A4C; }
+
+  .notes-box textarea {
+    width: 100%; min-height: 110px; background: var(--panel);
+    border: 1px solid var(--panel-border); border-radius: 14px; color: var(--text);
+    padding: 14px; font-size: 14.5px; line-height: 1.5; resize: vertical;
+  }
+  .notes-box textarea:focus { outline: none; border-color: var(--panel-active-border); }
+  .notes-save-state { font-size: 11.5px; color: var(--text-ghost); margin-top: 8px; text-align: right; }
+
+  .tracker-form {
+    background: var(--panel); border: 1px solid var(--panel-border); border-radius: 14px;
+    padding: 16px; margin-bottom: 16px;
+  }
+  .field-row { display: flex; gap: 10px; margin-bottom: 10px; }
+  .field { flex: 1; }
+  .field label { font-size: 11px; color: var(--text-faint); text-transform: uppercase; letter-spacing: 0.04em; display: block; margin-bottom: 5px; }
+  .field input {
+    width: 100%; background: #0E1410; border: 1px solid var(--panel-border); border-radius: 9px;
+    color: var(--text); padding: 10px 11px; font-size: 15px; font-weight: 700;
+  }
+  .field input:focus { outline: none; border-color: var(--accent); }
+  .save-btn {
+    width: 100%; background: var(--accent); border: none; border-radius: 10px;
+    color: #1A0F08; font-weight: 800; font-size: 14.5px; padding: 12px 0; margin-top: 6px;
+    cursor: pointer;
+  }
+  .save-btn:active { opacity: 0.85; }
+
+  .history-item {
+    display: flex; justify-content: space-between; align-items: center;
+    background: var(--panel); border: 1px solid var(--panel-border); border-radius: 12px;
+    padding: 12px 14px; margin-bottom: 8px; font-size: 13.5px;
+  }
+  .history-item .h-date { color: var(--text-faint); width: 78px; flex-shrink: 0; }
+  .history-item .h-stats { display: flex; gap: 14px; flex: 1; justify-content: flex-end; }
+  .history-item .h-stat { text-align: right; }
+  .history-item .h-stat b { color: var(--text); display: block; font-size: 14.5px; }
+  .history-item .h-stat span { color: var(--text-ghost); font-size: 10.5px; text-transform: uppercase; }
+  .history-empty { color: var(--text-ghost); font-size: 13.5px; text-align: center; padding: 24px 0; }
+
+  .section-title { font-size: 13px; font-weight: 700; color: var(--text-faint); text-transform: uppercase; letter-spacing: 0.05em; margin: 22px 0 10px; }
+
+  .install-banner {
+    position: fixed; left: 16px; right: 16px; bottom: calc(env(safe-area-inset-bottom) + 16px);
+    background: var(--panel-active); border: 1px solid var(--panel-active-border);
+    border-radius: 14px; padding: 14px 16px; display: flex; gap: 12px; align-items: center;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.4); z-index: 50;
+  }
+  .install-banner svg { width: 22px; height: 22px; stroke: var(--accent-dim); flex-shrink: 0; }
+  .install-banner p { font-size: 13px; color: #C7D8C9; margin: 0; line-height: 1.4; flex: 1; }
+  .install-banner button { background: none; border: none; color: var(--text-faint); font-size: 18px; padding: 0 4px; cursor: pointer; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-eyebrow">Programme de transformation</div>
+  <div class="header-title">95 → 85 KG</div>
+  <div class="header-date" id="todayDateLabel"></div>
+</div>
+
+<div class="day-nav">
+  <button class="nav-btn" id="prevDay" aria-label="Jour précédent">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+  </button>
+  <div class="day-center">
+    <div class="day-label" id="dayLabel"></div>
+    <div class="day-focus" id="dayFocus"></div>
+    <div id="todayPillWrap"></div>
+  </div>
+  <button class="nav-btn" id="nextDay" aria-label="Jour suivant">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+  </button>
+</div>
+
+<div class="dots" id="dots"></div>
+
+<div class="tabs">
+  <button class="tab active" data-tab="workout">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5h11v11h-11z"></path><path d="M2 9.5v5M22 9.5v5M6.5 12h11"></path></svg>
+    Entraînement
+  </button>
+  <button class="tab" data-tab="nutrition">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h2a2 2 0 0 0 2-2V2"></path><path d="M7 2v20"></path><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"></path></svg>
+    Nutrition
+  </button>
+  <button class="tab" data-tab="suivi">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"></path><path d="M18.7 8 13 13.7l-3-3L4 16.7"></path></svg>
+    Suivi
+  </button>
+</div>
+
+<div class="content">
+
+  <div class="tab-panel active" id="panel-workout"></div>
+  <div class="tab-panel" id="panel-nutrition"></div>
+  <div class="tab-panel" id="panel-suivi"></div>
+
+</div>
+
+<div class="install-banner" id="installBanner" style="display:none">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17v-6M9 14l3 3 3-3"></path><path d="M5 21h14a2 2 0 0 0 2-2V8.5a2 2 0 0 0-.6-1.4l-4.5-4.5A2 2 0 0 0 14.5 2H5a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2Z"></path></svg>
+  <p>Pour l'installer comme une app : appuie sur Partager <b>⬆️</b> puis "Sur l'écran d'accueil".</p>
+  <button onclick="document.getElementById('installBanner').style.display='none'">✕</button>
+</div>
+
+<div class="install-banner" id="storageWarning" style="display:none; border-color:#7A5A3A; background:#2A1F14;">
+  <svg viewBox="0 0 24 24" fill="none" stroke="#D9A45C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+  <p>La sauvegarde automatique n'est pas disponible dans ce contexte (souvent le cas en mode privé). Tes données ne seront pas conservées après fermeture.</p>
+  <button onclick="document.getElementById('storageWarning').style.display='none'">✕</button>
+</div>
+
+<script>
+// ---------- Données du programme ----------
+const DAYS = [
+  {
+    key: "dimanche", label: "Dimanche", focus: "Récupération active", restDay: true,
+    workout: [
+      { name: "Marche active", sets: "1", reps: "30-45 min", rest: "—", note: "Allure modérée, dehors si possible" },
+      { name: "Étirements / mobilité", sets: "1", reps: "10-15 min", rest: "—", note: "Hanches, épaules, dos" },
+    ],
+    meals: [
+      { type: "Petit-déjeuner", items: ["Œufs entiers — 3 unités", "Avocat — 1/2 unité", "Pain complet — 1 tranche"], kcal: 400 },
+      { type: "Déjeuner", items: ["Rôti de bœuf maigre — 180g", "Riz complet — 180g", "Carottes vapeur — 150g"], kcal: 535 },
+      { type: "Collation", items: ["Yaourt grec nature — 170g", "Myrtilles — 100g"], kcal: 210 },
+      { type: "Dîner", items: ["Cabillaud — 200g", "Quinoa cuit — 150g", "Courgettes + poivrons sautés — 150g"], kcal: 430 },
+    ],
+    totalKcal: 2275, prot: 191, gluc: 189, lip: 64,
+  },
+  {
+    key: "lundi", label: "Lundi", focus: "Push — Pecs, Épaules, Triceps",
+    workout: [
+      { name: "Développé couché barre", sets: "4", reps: "8-10", rest: "90 sec", note: "Exercice principal, charge max contrôlée" },
+      { name: "Développé incliné haltères", sets: "3", reps: "10-12", rest: "75 sec", note: "Haut des pecs" },
+      { name: "Dips (ou machine à dips)", sets: "3", reps: "10-12", rest: "75 sec", note: "Pecs bas + triceps" },
+      { name: "Élévations latérales haltères", sets: "3", reps: "12-15", rest: "60 sec", note: "Épaules, contrôle strict" },
+      { name: "Extension triceps poulie haute", sets: "3", reps: "12-15", rest: "60 sec", note: "Finir les triceps" },
+      { name: "Gainage planche", sets: "3", reps: "45-60 sec", rest: "45 sec", note: "Fin de séance" },
+    ],
+    meals: [
+      { type: "Petit-déjeuner", items: ["Œufs entiers — 3 unités", "Flocons d'avoine — 60g", "Banane — 1 moyenne"], kcal: 545 },
+      { type: "Déjeuner", items: ["Blanc de poulet grillé — 180g", "Riz basmati cuit — 200g", "Brocolis vapeur — 150g", "Huile d'olive — 1 c. à soupe"], kcal: 730 },
+      { type: "Collation", items: ["Yaourt grec nature — 170g", "Amandes — 20g"], kcal: 265 },
+      { type: "Dîner", items: ["Pavé de saumon — 150g", "Patate douce au four — 200g", "Salade verte + vinaigrette légère — 150g"], kcal: 560 },
+    ],
+    totalKcal: 2245, prot: 192, gluc: 191, lip: 65,
+  },
+  {
+    key: "mardi", label: "Mardi", focus: "Pull — Dos, Biceps",
+    workout: [
+      { name: "Tirage horizontal poulie basse", sets: "4", reps: "10-12", rest: "90 sec", note: "Épaisseur du dos" },
+      { name: "Tractions (ou tirage vertical poulie)", sets: "3", reps: "8-10", rest: "90 sec", note: "Largeur du dos" },
+      { name: "Rowing haltère unilatéral", sets: "3", reps: "10-12", rest: "75 sec", note: "Symétrie + dos moyen" },
+      { name: "Curl biceps barre EZ", sets: "3", reps: "10-12", rest: "60 sec", note: "Mouvement contrôlé, pas d'élan" },
+      { name: "Curl marteau haltères", sets: "3", reps: "12-15", rest: "60 sec", note: "Avant-bras + biceps" },
+      { name: "Face pull poulie", sets: "3", reps: "15", rest: "45 sec", note: "Santé épaules, deltoïde postérieur" },
+    ],
+    meals: [
+      { type: "Petit-déjeuner", items: ["Skyr ou fromage blanc 0% — 250g", "Flocons d'avoine — 50g", "Myrtilles — 100g"], kcal: 390 },
+      { type: "Déjeuner", items: ["Steak haché 5% MG — 180g", "Pâtes complètes cuites — 200g", "Courgettes sautées — 150g"], kcal: 575 },
+      { type: "Collation", items: ["Fromage blanc 0% — 150g", "Pomme — 1 moyenne"], kcal: 155 },
+      { type: "Dîner", items: ["Cuisses de poulet sans peau — 200g", "Riz basmati cuit — 150g", "Haricots verts — 150g"], kcal: 570 },
+    ],
+    totalKcal: 2255, prot: 189, gluc: 196, lip: 62,
+  },
+  {
+    key: "mercredi", label: "Mercredi", focus: "Legs + Abdos",
+    workout: [
+      { name: "Squat barre", sets: "4", reps: "8-10", rest: "120 sec", note: "Exercice principal, profondeur complète" },
+      { name: "Presse à cuisses", sets: "3", reps: "10-12", rest: "90 sec", note: "Volume supplémentaire quadriceps" },
+      { name: "Leg curl allongé", sets: "3", reps: "12-15", rest: "75 sec", note: "Ischio-jambiers" },
+      { name: "Fentes haltères", sets: "3", reps: "10/jambe", rest: "75 sec", note: "Unilatéral, équilibre + fessiers" },
+      { name: "Mollets debout machine", sets: "3", reps: "15-20", rest: "45 sec", note: "Contraction complète en haut" },
+      { name: "Crunch poulie haute", sets: "3", reps: "15-20", rest: "45 sec", note: "Abdos supérieurs" },
+      { name: "Relevé de jambes suspendu", sets: "3", reps: "12-15", rest: "45 sec", note: "Abdos inférieurs" },
+    ],
+    meals: [
+      { type: "Petit-déjeuner", items: ["Œufs entiers — 2 unités + 2 blancs", "Pain complet — 2 tranches", "Avocat — 1/2 unité"], kcal: 475 },
+      { type: "Déjeuner", items: ["Filet de dinde — 180g", "Quinoa cuit — 180g", "Poivrons grillés — 150g"], kcal: 495 },
+      { type: "Collation", items: ["Whey protéine (shaker eau) — 30g", "Flocons d'avoine secs — 20g"], kcal: 195 },
+      { type: "Dîner", items: ["Cabillaud ou colin — 200g", "Riz complet cuit — 150g", "Épinards sautés ail — 150g"], kcal: 415 },
+    ],
+    totalKcal: 2235, prot: 191, gluc: 178, lip: 63,
+  },
+  {
+    key: "jeudi", label: "Jeudi", focus: "Push — variation, focus épaules",
+    workout: [
+      { name: "Développé militaire haltères", sets: "4", reps: "8-10", rest: "90 sec", note: "Épaules, exercice principal" },
+      { name: "Développé couché prise serrée", sets: "3", reps: "10-12", rest: "75 sec", note: "Triceps + pecs internes" },
+      { name: "Écarté poulie vis-à-vis", sets: "3", reps: "12-15", rest: "60 sec", note: "Isolation pecs, contraction complète" },
+      { name: "Élévations latérales câble", sets: "3", reps: "15", rest: "45 sec", note: "Tension constante épaules" },
+      { name: "Dips triceps banc", sets: "3", reps: "12-15", rest: "45 sec", note: "Finisher triceps" },
+      { name: "Gainage latéral", sets: "3", reps: "30-45 sec/côté", rest: "45 sec", note: "Obliques" },
+    ],
+    meals: [
+      { type: "Petit-déjeuner", items: ["Yaourt grec nature — 250g", "Granola pauvre en sucre — 50g", "Fraises — 100g"], kcal: 450 },
+      { type: "Déjeuner", items: ["Blanc de poulet — 180g", "Patate douce — 200g", "Salade tomates concombre — 150g"], kcal: 520 },
+      { type: "Collation", items: ["Cottage cheese — 150g", "Noix — 15g"], kcal: 220 },
+      { type: "Dîner", items: ["Steak de bœuf maigre — 180g", "Riz basmati — 150g", "Asperges grillées — 150g"], kcal: 520 },
+    ],
+    totalKcal: 2255, prot: 192, gluc: 178, lip: 66,
+  },
+  {
+    key: "vendredi", label: "Vendredi", focus: "Pull — variation, dos large",
+    workout: [
+      { name: "Soulevé de terre roumain", sets: "4", reps: "8-10", rest: "120 sec", note: "Chaîne postérieure, dos bas" },
+      { name: "Tirage poitrine prise large", sets: "3", reps: "10-12", rest: "90 sec", note: "Largeur du dos" },
+      { name: "Rowing barre T", sets: "3", reps: "10-12", rest: "75 sec", note: "Épaisseur du dos" },
+      { name: "Curl pupitre", sets: "3", reps: "10-12", rest: "60 sec", note: "Isolation biceps stricte" },
+      { name: "Curl inversé barre EZ", sets: "3", reps: "12-15", rest: "60 sec", note: "Avant-bras" },
+      { name: "Shrugs haltères", sets: "3", reps: "12-15", rest: "45 sec", note: "Trapèzes" },
+    ],
+    meals: [
+      { type: "Petit-déjeuner", items: ["Œufs entiers — 3 unités", "Pain complet — 2 tranches", "Tomate — 1 unité"], kcal: 370 },
+      { type: "Déjeuner", items: ["Escalope de dinde — 180g", "Pâtes complètes — 200g", "Sauce tomate maison — 100g"], kcal: 530 },
+      { type: "Collation", items: ["Yaourt grec nature — 170g", "Banane — 1 moyenne"], kcal: 255 },
+      { type: "Dîner (repas libre raisonnable)", items: ["Burger simple maison ou similaire — 1 portion", "Salade verte en accompagnement — 100g"], kcal: 590 },
+    ],
+    totalKcal: 2240, prot: 189, gluc: 204, lip: 57,
+  },
+  {
+    key: "samedi", label: "Samedi", focus: "Full Body léger + Cardio",
+    workout: [
+      { name: "Vélo elliptique ou tapis incliné", sets: "1", reps: "15-20 min", rest: "—", note: "Cardio modéré, zone 2" },
+      { name: "Goblet squat haltère", sets: "3", reps: "12-15", rest: "60 sec", note: "Léger, technique propre" },
+      { name: "Rowing TRX ou poulie", sets: "3", reps: "12-15", rest: "60 sec", note: "Volume léger dos" },
+      { name: "Pompes (ou développé léger)", sets: "3", reps: "12-15", rest: "60 sec", note: "Léger, focus sensation pecs" },
+      { name: "Planche + variantes", sets: "3", reps: "45 sec", rest: "45 sec", note: "Gainage complet" },
+      { name: "Marche rapide tapis", sets: "1", reps: "10 min", rest: "—", note: "Retour au calme" },
+    ],
+    meals: [
+      { type: "Petit-déjeuner", items: ["Flocons d'avoine — 70g", "Whey protéine — 30g", "Lait demi-écrémé — 200ml"], kcal: 485 },
+      { type: "Déjeuner", items: ["Blanc de poulet grillé — 180g", "Riz basmati — 180g", "Salade mixte + huile d'olive — 150g"], kcal: 645 },
+      { type: "Collation", items: ["Fromage blanc 0% — 150g", "Amandes — 15g"], kcal: 160 },
+      { type: "Dîner", items: ["Pavé de saumon — 150g", "Petites patates au four — 180g", "Haricots verts — 150g"], kcal: 515 },
+    ],
+    totalKcal: 2270, prot: 190, gluc: 195, lip: 64,
+  },
+];
+
+// JS getDay(): 0=dimanche, 1=lundi ... 6=samedi — correspond directement à l'ordre du tableau DAYS
+const JS_DAY_TO_INDEX = [0, 1, 2, 3, 4, 5, 6];
+
+// ---------- Stockage (avec repli mémoire si localStorage indisponible) ----------
+const STORE_KEY = "transfo_app_state_v1";
+let memoryFallback = { checks: {}, notes: {}, tracker: [] };
+let storageAvailable = true;
+
+function safeLocalStorageGet(key) {
+  try {
+    return window.localStorage.getItem(key);
+  } catch (e) {
+    storageAvailable = false;
+    return null;
+  }
+}
+
+function safeLocalStorageSet(key, value) {
+  try {
+    window.localStorage.setItem(key, value);
+    return true;
+  } catch (e) {
+    storageAvailable = false;
+    return false;
+  }
+}
+
+function loadState() {
+  const raw = safeLocalStorageGet(STORE_KEY);
+  if (!raw) return { checks: {}, notes: {}, tracker: [] };
+  try {
+    const parsed = JSON.parse(raw);
+    return {
+      checks: parsed.checks || {},
+      notes: parsed.notes || {},
+      tracker: parsed.tracker || [],
+    };
+  } catch (e) {
+    return { checks: {}, notes: {}, tracker: [] };
+  }
+}
+
+function saveState() {
+  memoryFallback = state;
+  const ok = safeLocalStorageSet(STORE_KEY, JSON.stringify(state));
+  updateStorageWarning();
+  return ok;
+}
+
+function updateStorageWarning() {
+  const el = document.getElementById("storageWarning");
+  if (!el) return;
+  el.style.display = storageAvailable ? "none" : "flex";
+}
+
+let state = loadState();
+
+
+// ---------- Date / navigation ----------
+function todayRealIndex() {
+  const jsDay = new Date().getDay(); // 0 = dimanche
+  return JS_DAY_TO_INDEX[jsDay];
+}
+
+let dayIndex = todayRealIndex();
+let currentTab = "workout";
+
+function isToday(idx) {
+  return idx === todayRealIndex();
+}
+
+function dateKeyForOffset(offsetFromToday) {
+  const d = new Date();
+  d.setDate(d.getDate() + offsetFromToday);
+  return d.toISOString().slice(0, 10); // YYYY-MM-DD
+}
+
+// On garde une correspondance jour-de-semaine -> date réelle la plus proche (today ± décalage)
+function currentDateKey() {
+  const diff = dayIndex - todayRealIndex();
+  return dateKeyForOffset(diff);
+}
+
+function formatHeaderDate() {
+  const d = new Date();
+  const opts = { weekday: "long", day: "numeric", month: "long" };
+  let s = d.toLocaleDateString("fr-FR", opts);
+  return s.charAt(0).toUpperCase() + s.slice(1);
+}
+
+// ---------- Icons (inline SVG strings) ----------
+const ICONS = {
+  check: '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>',
+  circle: '<svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="10"></circle></svg>',
+  clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>',
+  flame: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path></svg>',
+  moon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>',
+  droplets: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z"></path><path d="M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97"></path></svg>',
+};
+
+// ---------- Rendu Entraînement ----------
+function renderWorkout() {
+  const day = DAYS[dayIndex];
+  const dateKey = currentDateKey();
+  const checks = state.checks[dateKey] || {};
+  const exDone = day.workout.filter((_, i) => checks[`ex-${i}`]).length;
+
+  let html = "";
+  html += `<div class="chip-row"><div class="chip">Exercices <b>${exDone}/${day.workout.length}</b></div></div>`;
+
+  if (day.restDay) {
+    html += `<div class="info-box">${ICONS.moon}<p>Jour de récupération. Si la fatigue est élevée ou le sommeil a été mauvais cette semaine, repos complet — priorité au sommeil sur tout le reste.</p></div>`;
+  }
+
+  day.workout.forEach((ex, i) => {
+    const key = `ex-${i}`;
+    const checked = !!checks[key];
+    html += `
+      <div class="ex-card ${checked ? "checked" : ""}" data-toggle="ex" data-idx="${i}">
+        <div class="ex-check ${checked ? "on" : "off"}">${checked ? ICONS.check : ICONS.circle}</div>
+        <div class="ex-body">
+          <div class="ex-name ${checked ? "done" : ""}">${ex.name}</div>
+          <div class="ex-meta">
+            <span><b>${ex.sets}</b> séries</span>
+            <span><b>${ex.reps}</b></span>
+            ${ex.rest !== "—" ? `<span class="rest">${ICONS.clock} ${ex.rest}</span>` : ""}
+          </div>
+          ${ex.note ? `<div class="ex-note">${ex.note}</div>` : ""}
+        </div>
+      </div>`;
+  });
+
+  document.getElementById("panel-workout").innerHTML = html;
+
+  document.querySelectorAll('[data-toggle="ex"]').forEach((el) => {
+    el.addEventListener("click", () => {
+      const i = el.getAttribute("data-idx");
+      const dk = currentDateKey();
+      if (!state.checks[dk]) state.checks[dk] = {};
+      state.checks[dk][`ex-${i}`] = !state.checks[dk][`ex-${i}`];
+      saveState();
+      renderWorkout();
+    });
+  });
+}
+
+// ---------- Rendu Nutrition ----------
+function renderNutrition() {
+  const day = DAYS[dayIndex];
+  const dateKey = currentDateKey();
+  const checks = state.checks[dateKey] || {};
+  const mealDone = day.meals.filter((_, i) => checks[`meal-${i}`]).length;
+
+  let html = "";
+  html += `<div class="chip-row">
+    <div class="chip">Repas <b>${mealDone}/${day.meals.length}</b></div>
+    <div class="chip">${ICONS.flame}<span>Kcal</span> <b class="accent">${day.totalKcal}</b></div>
+  </div>`;
+  html += `<div class="macro-row">
+    <div class="macro-pill"><div class="macro-label">Prot.</div><div class="macro-value">${day.prot}g</div></div>
+    <div class="macro-pill"><div class="macro-label">Gluc.</div><div class="macro-value">${day.gluc}g</div></div>
+    <div class="macro-pill"><div class="macro-label">Lip.</div><div class="macro-value">${day.lip}g</div></div>
+  </div>`;
+
+  day.meals.forEach((meal, i) => {
+    const key = `meal-${i}`;
+    const checked = !!checks[key];
+    html += `
+      <div class="meal-card ${checked ? "checked" : ""}">
+        <div class="meal-head" data-toggle="meal" data-idx="${i}">
+          <div class="meal-head-left">
+            <div class="meal-check ${checked ? "on" : "off"}">${checked ? ICONS.check : ICONS.circle}</div>
+            <span class="meal-type ${checked ? "done" : ""}">${meal.type}</span>
+          </div>
+          <span class="meal-kcal">${ICONS.flame} ${meal.kcal}</span>
+        </div>
+        <div class="meal-items">
+          ${meal.items.map((it) => `<div class="meal-item"><span class="bullet">•</span> ${it}</div>`).join("")}
+        </div>
+      </div>`;
+  });
+
+  html += `<div class="info-box blue">${ICONS.droplets}<p>N'oublie pas 2,5 à 3L d'eau dans la journée, en plus des repas.</p></div>`;
+
+  html += `<div class="section-title">Notes du jour</div>
+    <div class="notes-box">
+      <textarea id="notesArea" placeholder="Ressenti, énergie, sommeil, écarts au programme...">${(state.notes[dateKey] || "")}</textarea>
+      <div class="notes-save-state" id="notesSaveState">Sauvegardé automatiquement</div>
+    </div>`;
+
+  document.getElementById("panel-nutrition").innerHTML = html;
+
+  document.querySelectorAll('[data-toggle="meal"]').forEach((el) => {
+    el.addEventListener("click", () => {
+      const i = el.getAttribute("data-idx");
+      const dk = currentDateKey();
+      if (!state.checks[dk]) state.checks[dk] = {};
+      state.checks[dk][`meal-${i}`] = !state.checks[dk][`meal-${i}`];
+      saveState();
+      renderNutrition();
+    });
+  });
+
+  const notesArea = document.getElementById("notesArea");
+  let notesTimer = null;
+  notesArea.addEventListener("input", () => {
+    const dk = currentDateKey();
+    state.notes[dk] = notesArea.value;
+    document.getElementById("notesSaveState").textContent = "Enregistrement...";
+    clearTimeout(notesTimer);
+    notesTimer = setTimeout(() => {
+      saveState();
+      document.getElementById("notesSaveState").textContent = "Sauvegardé automatiquement";
+    }, 500);
+  });
+}
+
+// ---------- Rendu Suivi poids & mesures ----------
+function renderSuivi() {
+  const dateKey = currentDateKey();
+  const existing = state.tracker.find((t) => t.date === dateKey) || {};
+
+  let html = `
+    <div class="section-title">Entrée du ${formatDateFr(dateKey)}</div>
+    <div class="tracker-form">
+      <div class="field-row">
+        <div class="field">
+          <label>Poids (kg)</label>
+          <input type="number" inputmode="decimal" step="0.1" id="inputPoids" value="${existing.poids ?? ""}" placeholder="95.0" />
+        </div>
+        <div class="field">
+          <label>Taille (cm)</label>
+          <input type="number" inputmode="decimal" step="0.1" id="inputTaille" value="${existing.taille ?? 185}" placeholder="185" />
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label>Tour de taille (cm)</label>
+          <input type="number" inputmode="decimal" step="0.1" id="inputTourTaille" value="${existing.tourTaille ?? ""}" placeholder="—" />
+        </div>
+        <div class="field">
+          <label>Tour de bras (cm)</label>
+          <input type="number" inputmode="decimal" step="0.1" id="inputTourBras" value="${existing.tourBras ?? ""}" placeholder="—" />
+        </div>
+      </div>
+      <button class="save-btn" id="saveTrackerBtn">Enregistrer pour aujourd'hui</button>
+    </div>
+
+    <div class="section-title">Historique</div>
+    <div id="historyList"></div>
+  `;
+
+  document.getElementById("panel-suivi").innerHTML = html;
+
+  document.getElementById("saveTrackerBtn").addEventListener("click", () => {
+    const poids = parseFloat(document.getElementById("inputPoids").value);
+    const taille = parseFloat(document.getElementById("inputTaille").value);
+    const tourTaille = parseFloat(document.getElementById("inputTourTaille").value);
+    const tourBras = parseFloat(document.getElementById("inputTourBras").value);
+
+    if (!poids || poids <= 0) {
+      flashButton(false, "Entre au moins ton poids");
+      return;
+    }
+
+    const entry = { date: dateKey };
+    entry.poids = poids;
+    if (taille) entry.taille = taille;
+    if (tourTaille) entry.tourTaille = tourTaille;
+    if (tourBras) entry.tourBras = tourBras;
+
+    const idx = state.tracker.findIndex((t) => t.date === dateKey);
+    if (idx >= 0) state.tracker[idx] = entry;
+    else state.tracker.push(entry);
+    state.tracker.sort((a, b) => (a.date < b.date ? 1 : -1));
+
+    saveState();
+    flashButton(true, "Enregistré ✓");
+    renderHistory();
+  });
+
+  renderHistory();
+}
+
+function flashButton(success, label) {
+  const btn = document.getElementById("saveTrackerBtn");
+  if (!btn) return;
+  const original = "Enregistrer pour aujourd'hui";
+  btn.textContent = label;
+  btn.style.opacity = success ? "1" : "0.7";
+  setTimeout(() => {
+    btn.textContent = original;
+    btn.style.opacity = "1";
+  }, 1400);
+}
+
+function formatDateFr(dateKey) {
+  const d = new Date(dateKey + "T00:00:00");
+  const opts = { weekday: "short", day: "numeric", month: "short" };
+  let s = d.toLocaleDateString("fr-FR", opts);
+  return s.charAt(0).toUpperCase() + s.slice(1);
+}
+
+function renderHistory() {
+  const list = document.getElementById("historyList");
+  if (!state.tracker.length) {
+    list.innerHTML = `<div class="history-empty">Pas encore d'entrée. Commence par enregistrer ton poids du jour ci-dessus.</div>`;
+    return;
+  }
+  let html = "";
+  state.tracker.slice(0, 20).forEach((entry) => {
+    html += `
+      <div class="history-item">
+        <div class="h-date">${formatDateFr(entry.date)}</div>
+        <div class="h-stats">
+          <div class="h-stat"><b>${entry.poids}</b><span>kg</span></div>
+          ${entry.tourTaille ? `<div class="h-stat"><b>${entry.tourTaille}</b><span>taille</span></div>` : ""}
+          ${entry.tourBras ? `<div class="h-stat"><b>${entry.tourBras}</b><span>bras</span></div>` : ""}
+        </div>
+      </div>`;
+  });
+  list.innerHTML = html;
+}
+
+// ---------- Navigation jour / onglets ----------
+function renderDayNav() {
+  const day = DAYS[dayIndex];
+  document.getElementById("dayLabel").textContent = day.label;
+  document.getElementById("dayFocus").textContent = day.focus;
+  document.getElementById("todayPillWrap").innerHTML = isToday(dayIndex)
+    ? `<div class="today-pill">AUJOURD'HUI</div>` : "";
+
+  let dotsHtml = "";
+  DAYS.forEach((d, i) => {
+    dotsHtml += `<div class="dot ${i === dayIndex ? "active" : ""}" data-day="${i}"></div>`;
+  });
+  document.getElementById("dots").innerHTML = dotsHtml;
+  document.querySelectorAll(".dot").forEach((el) => {
+    el.addEventListener("click", () => {
+      dayIndex = parseInt(el.getAttribute("data-day"), 10);
+      renderAll();
+    });
+  });
+}
+
+function renderAll() {
+  renderDayNav();
+  renderWorkout();
+  renderNutrition();
+  renderSuivi();
+}
+
+document.getElementById("prevDay").addEventListener("click", () => {
+  dayIndex = (dayIndex - 1 + DAYS.length) % DAYS.length;
+  renderAll();
+});
+document.getElementById("nextDay").addEventListener("click", () => {
+  dayIndex = (dayIndex + 1) % DAYS.length;
+  renderAll();
+});
+
+document.querySelectorAll(".tab").forEach((tabEl) => {
+  tabEl.addEventListener("click", () => {
+    currentTab = tabEl.getAttribute("data-tab");
+    document.querySelectorAll(".tab").forEach((t) => t.classList.remove("active"));
+    tabEl.classList.add("active");
+    document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
+    document.getElementById(`panel-${currentTab}`).classList.add("active");
+  });
+});
+
+document.getElementById("todayDateLabel").textContent = formatHeaderDate();
+
+// Bandeau d'installation iOS (affiché seulement sur iPhone/iPad hors mode standalone)
+try {
+  const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  const isStandalone = window.navigator.standalone === true;
+  if (isIOS && !isStandalone) {
+    document.getElementById("installBanner").style.display = "flex";
+  }
+} catch (e) {
+  // Ignoré : navigator.standalone n'existe pas sur tous les navigateurs
+}
+
+try {
+  renderAll();
+  updateStorageWarning();
+} catch (err) {
+  const body = document.body;
+  const msg = document.createElement("div");
+  msg.style.cssText = "padding:24px;color:#F4F1EA;font-family:-apple-system,sans-serif;line-height:1.6;";
+  msg.innerHTML = "<h2 style='color:#D97B45'>Petit souci au chargement</h2>" +
+    "<p>L'application a rencontré une erreur inattendue. Détail technique :</p>" +
+    "<pre style='background:#141C16;padding:12px;border-radius:8px;white-space:pre-wrap;font-size:12px;color:#A8B8AA'>" +
+    (err && err.message ? err.message : String(err)) + "</pre>" +
+    "<p>Essaie de recharger la page. Si le problème persiste, ouvre le fichier depuis l'app Fichiers plutôt que depuis Messages ou Mail.</p>";
+  body.innerHTML = "";
+  body.appendChild(msg);
+}
+
+
+</script>
+</body>
+</html>
